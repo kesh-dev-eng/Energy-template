@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Energy - Powering a Sustainable Tomorrow</title>
+    <meta name="description"
+        content="Bloom Energy provides innovative, eco-friendly renewable energy solutions including solar panels, wind power, energy storage, and smart grid systems.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+
+        :root {
+            
+            --primary: #22c55e;
+            --primary-dark: #15803d;
+            --primary-deep: #052e16;
+            --primary-light: #86efac;
+            --primary-subtle: #f0fdf4;
+
+            --bg-main: #f8faf9;
+            --card-bg: #ffffff;
+            --text-heading: #0f172a;
+            --text-body: #475569;
+            --text-muted: #94a3b8;
+            --border-light: #e2e8f0;
+            --border-subtle: #f1f5f9;
+
+            --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 32px;
+            --radius-full: 9999px;
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --shadow-green: 0 12px 30px rgba(34, 197, 94, 0.3);
+
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            color: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .align-left {
+            text-align: left;
+        }
+
+        .section-header {
+            max-width: 680px;
+            margin: 0 auto 48px auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 14px;
+            color: var(--text-heading);
+        }
+
+        .section-subtitle {
+            font-size: 1.02rem;
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 12px 26px;
+            border-radius: var(--radius-full);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: var(--text-heading);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-icon-arrow,
+        .btn-icon-green {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .btn-icon-green {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(248, 250, 249, 0.95);
+            backdrop-filter: blur(12px);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-heading);
+        }
+
+        .logo-text strong {
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-body);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+        }
+
+        .hero-section {
+            padding-top: 100px;
+            padding-bottom: 40px;
+        }
+
+        .hero-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 24px;
+            color: #ffffff;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-bg-wrapper {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .hero-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(5, 46, 22, 0.45) 0%, rgba(5, 46, 22, 0.65) 60%, rgba(5, 46, 22, 0.85) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle-highlight {
+            background: linear-gradient(90deg, #ffffff, #86efac);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 620px;
+            margin: 0 auto 36px auto;
+        }
+
+        .glass-pill {
+            position: absolute;
+            bottom: 28px;
+            left: 32px;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-full);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .green-pulse {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+        }
+
+        .status-info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .status-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .status-sub {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .toggle-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .toggle-dots .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .toggle-dots .dot.active {
+            background-color: #ffffff;
+            width: 14px;
+            border-radius: 4px;
+        }
+
+        .glass-card {
+            position: absolute;
+            bottom: 28px;
+            right: 32px;
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            min-width: 220px;
+            text-align: left;
+        }
+
+        .glass-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .glass-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .avatar-group {
+            display: flex;
+        }
+
+        .avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            margin-left: -6px;
+            object-fit: cover;
+        }
+
+        .glass-card-body {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .stat-amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .trend-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #86efac;
+        }
+
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .sustain-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 32px 24px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .sustain-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .card-icon-top {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon-top.green-bg {
+            background-color: var(--primary-subtle);
+        }
+
+        .card-icon-top.green-solid {
+            background-color: var(--primary);
+        }
+
+        .highlight-card {
+            background: linear-gradient(145deg, #ffffff, #f0fdf4);
+            border-color: rgba(34, 197, 94, 0.4);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-heading);
+        }
+
+        .card-text {
+            font-size: 0.92rem;
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        .card-corner-arrow {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .solutions-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .solutions-img-container {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solutions-img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .solutions-floating-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-md);
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .badge-accent {
+            width: 4px;
+            height: 38px;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .badge-number {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        .badge-label {
+            font-size: 0.85rem;
+            color: var(--text-body);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .solution-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .sol-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sol-text h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .sol-text p {
+            font-size: 0.88rem;
+            color: var(--text-body);
+            line-height: 1.5;
+        }
+
+        .process-section {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .process-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px 1fr;
+            grid-template-rows: auto auto;
+            gap: 32px 40px;
+            align-items: center;
+            margin-top: 32px;
+        }
+
+        .process-center-image {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            display: flex;
+            justify-content: center;
+        }
+
+        .oval-frame {
+            width: 280px;
+            height: 420px;
+            border-radius: 140px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 6px solid #ffffff;
+        }
+
+        .oval-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px;
+            background-color: var(--bg-main);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .step-1 {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .step-2 {
+            grid-column: 3;
+            grid-row: 1;
+        }
+
+        .step-3 {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .step-4 {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .step-badge {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-content h4 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .step-content p {
+            font-size: 0.88rem;
+            color: var(--text-body);
+        }
+
+        .movement-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .movement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .movement-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .move-icon {
+            font-size: 1.5rem;
+        }
+
+        .move-text h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .move-text p {
+            font-size: 0.88rem;
+            color: var(--text-body);
+        }
+
+        .movement-image-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+        }
+
+        .movement-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .movement-caption {
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--text-body);
+        }
+
+        .cta-banner-section {
+            padding: 40px 0 80px 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            border-radius: var(--radius-lg);
+            padding: 64px 36px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .cta-title {
+            font-size: 2.6rem;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 28px;
+        }
+
+        .footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border-light);
+            padding-top: 64px;
+            padding-bottom: 32px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            max-width: 300px;
+            margin-top: 14px;
+        }
+
+        .footer-links-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col a {
+            font-size: 0.88rem;
+            color: var(--text-body);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 12px;
+        }
+
+        @media (max-width: 992px) {
+
+            .sustainability-grid,
+            .solutions-wrapper,
+            .movement-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .process-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .process-center-image {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .step-1,
+            .step-2,
+            .step-3,
+            .step-4 {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fire-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            position: relative;
+            vertical-align: middle;
+        }
+
+        .fire {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            background-color: transparent;
+            transform: scale(0.55);
+            transform-origin: center center;
+        }
+
+        @keyframes scaleUpDown {
+            0%, 100% { transform: scaleY(1) scaleX(1); }
+            50%, 90% { transform: scaleY(1.1); }
+            75% { transform: scaleY(0.95); }
+            80% { transform: scaleX(0.95); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: skewX(0) scale(1); }
+            50% { transform: skewX(5deg) scale(0.9); }
+        }
+
+        @keyframes particleUp {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; top: -100%; transform: scale(0.5); }
+        }
+
+        @keyframes glow {
+            0%, 100% { background-color: #3cff1e; }
+            50% { background-color: #3cff1e; }
+        }
+
+        .fire-center {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            animation: scaleUpDown 3s ease-out infinite both;
+        }
+
+        .fire-center .main-fire {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(farthest-corner at 10px 0, #3cff1e 0%, #3cff1e 95%);
+            transform: scaleX(0.8) rotate(45deg);
+            border-radius: 0 40% 60% 40%;
+            filter: drop-shadow(0 0 10px #3cff1e);
+        }
+
+        .fire-center .particle-fire {
+            position: absolute;
+            top: 60%;
+            left: 45%;
+            width: 10px;
+            height: 10px;
+            background-color: #3cff1e;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 10px #d43322);
+            animation: particleUp 2s ease-out infinite both;
+        }
+
+        .fire-right {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            animation: shake 2s ease-out infinite both;
+        }
+
+        .fire-right .main-fire {
+            position: absolute;
+            top: 15%;
+            right: -25%;
+            width: 80%;
+            height: 80%;
+            background-color: #3cff1e;
+            transform: scaleX(0.8) rotate(45deg);
+            border-radius: 0 40% 60% 40%;
+            filter: drop-shadow(0 0 10px #3cff1e);
+        }
+
+        .fire-right .particle-fire {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            background-color: #3cff1e;
+            transform: scaleX(0.8) rotate(45deg);
+            border-radius: 50%;
+            filter: drop-shadow(0 0 10px #3cff1e);
+            animation: particleUp 2s ease-out infinite both;
+        }
+
+        .fire-left {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            animation: shake 3s ease-out infinite both;
+        }
+
+        .fire-left .main-fire {
+            position: absolute;
+            top: 15%;
+            left: -20%;
+            width: 80%;
+            height: 80%;
+            background-color: #3cff1e;
+            transform: scaleX(0.8) rotate(45deg);
+            border-radius: 0 40% 60% 40%;
+            filter: drop-shadow(0 0 10px #3cff1e);
+        }
+
+        .fire-left .particle-fire {
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 10%;
+            height: 10%;
+            background-color: #3cff1e;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 10px #d43322);
+            animation: particleUp 3s ease-out infinite both;
+        }
+
+        .fire-bottom .main-fire {
+            position: absolute;
+            top: 30%;
+            left: 20%;
+            width: 75%;
+            height: 75%;
+            background-color: #3cff1e;
+            transform: scaleX(0.8) rotate(45deg);
+            border-radius: 0 40% 100% 40%;
+            filter: blur(10px);
+            animation: glow 2s ease-out infinite both;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar" id="navbar" data-aos="fade-down" data-aos-duration="600">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 21.5 17.52 21.5 12"
+                            stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M12 18V9" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M12 9C12 9 14.5 5.5 18.5 6C18.5 10 15 12.5 12 12.5" fill="#22c55e" stroke="#15803d"
+                            stroke-width="1.5" />
+                    </svg>
+                </span>
+                <span class="logo-text">Bloom <strong>Energy</strong></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#sustainability" class="nav-link">Why Us</a></li>
+                    <li><a href="#solutions" class="nav-link">Services</a></li>
+                    <li><a href="#process" class="nav-link">Process</a></li>
+                    <li><a href="#movement" class="nav-link">Movement</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-pill btn-primary">
+                    <span>Contact Us</span>
+                    <span class="btn-icon-arrow">↗</span>
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero-section" id="hero">
+            <div class="container">
+                <div class="hero-card" data-aos="fade-up" data-aos-duration="1000">
+                    
+                    <div class="hero-bg-wrapper">
+                        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1600&q=80"
+                            alt="Wind Turbines Green Landscape" class="hero-bg-img">
+                        <div class="hero-overlay"></div>
+                    </div>
+
+                    <div class="hero-content">
+                        <div class="hero-badge" data-aos="fade-down" data-aos-delay="100">
+                            <div class="fire-container">
+                                <div class="fire">
+                                    <div class="fire-left">
+                                        <div class="main-fire"></div>
+                                        <div class="particle-fire"></div>
+                                    </div>
+                                    <div class="fire-center">
+                                        <div class="main-fire"></div>
+                                        <div class="particle-fire"></div>
+                                    </div>
+                                    <div class="fire-right">
+                                        <div class="main-fire"></div>
+                                        <div class="particle-fire"></div>
+                                    </div>
+                                    <div class="fire-bottom">
+                                        <div class="main-fire"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span>Sustainable Clean Energy</span>
+                        </div>
+
+                        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+                            Green Future Today<br>
+                            <span class="hero-subtitle-highlight">Powering a Sustainable Tomorrow</span>
+                        </h1>
+
+                        <p class="hero-description" data-aos="fade-up" data-aos-delay="300">
+                            Climate change isn't coming. It's here. Transitioning to sustainable energy isn't just a
+                            choice; it's a necessity. We believe in providing clean zero-emission power.
+                        </p>
+
+                        <div class="hero-cta-group" data-aos="fade-up" data-aos-delay="400">
+                            <a href="#solutions" class="btn btn-pill btn-white">
+                                <span>Get Started</span>
+                                <span class="btn-icon-green">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-floating-left glass-pill" data-aos="fade-right" data-aos-delay="500">
+                        <div class="status-indicator">
+                            <span class="status-dot green-pulse"></span>
+                            <div class="status-info">
+                                <span class="status-label">Wind Power Peak 85%</span>
+                                <span class="status-sub">Electricity 85%</span>
+                            </div>
+                        </div>
+                        <div class="toggle-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+
+                    <div class="hero-floating-right glass-card" data-aos="fade-left" data-aos-delay="500">
+                        <div class="glass-card-header">
+                            <span class="glass-tag">WEEKLY SAVINGS</span>
+                            <div class="avatar-group">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                                    alt="User" class="avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                                    alt="User" class="avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                                    alt="User" class="avatar">
+                            </div>
+                        </div>
+                        <div class="glass-card-body">
+                            <h3 class="stat-amount">$43.62k</h3>
+                            <span class="trend-badge">▲ +18.4%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sustainability-section section-padding" id="sustainability">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <h2 class="section-title">Why Sustainability Matters</h2>
+                    <p class="section-subtitle">
+                        Climate change isn't coming. It's here. Transitioning to sustainable energy isn't just a choice;
+                        it's a necessity. We believe in:
+                    </p>
+                </div>
+
+                <div class="sustainability-grid">
+                    
+                    <div class="sustain-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-icon-top green-bg">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
+                                stroke-width="2.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Protecting Natural Ecosystems</h3>
+                        <p class="card-text">
+                            Transitioning to Renewable Energy Solutions to Achieve a Sustainable Future.
+                        </p>
+                    </div>
+
+                    <div class="sustain-card highlight-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-icon-top green-solid">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
+                                stroke-width="2.5">
+                                <path
+                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Reducing Carbon Emissions</h3>
+                        <p class="card-text">
+                            Preserving Ecosystems for Future Generations Through Active Conservation.
+                        </p>
+                        <div class="card-corner-arrow">↗</div>
+                    </div>
+
+                    <div class="sustain-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-icon-top green-bg">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
+                                stroke-width="2.5">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Empowering Communities</h3>
+                        <p class="card-text">
+                            Fostering Local Sustainability Initiatives for Environment Engagement and Shared Growth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="solutions-section section-padding" id="solutions">
+            <div class="container">
+                <div class="solutions-wrapper">
+                    
+                    <div class="solutions-image-col" data-aos="fade-right" data-aos-duration="800">
+                        <div class="solutions-img-container">
+                            <img src="https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80"
+                                alt="Engineer inspecting solar project" class="solutions-img">
+
+                            <div class="solutions-floating-badge">
+                                <div class="badge-accent"></div>
+                                <div class="badge-content">
+                                    <h4 class="badge-number">+160 MWh</h4>
+                                    <p class="badge-label">The Power Of Our Solar Panels</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="solutions-content-col" data-aos="fade-left" data-aos-duration="800">
+                        <div class="section-header align-left">
+                            <h2 class="section-title">Our Solutions</h2>
+                            <p class="section-subtitle">
+                                Climate change isn't coming. It's here. Transitioning to sustainable energy isn't just a
+                                choice; it's a necessity. We believe in:
+                            </p>
+                        </div>
+
+                        <div class="solutions-grid">
+                            
+                            <div class="solution-item" data-aos="fade-up" data-aos-delay="100">
+                                <div class="sol-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                        stroke-width="2.5">
+                                        <circle cx="12" cy="12" r="5" />
+                                        <line x1="12" y1="1" x2="12" y2="3" />
+                                        <line x1="12" y1="21" x2="12" y2="23" />
+                                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                                        <line x1="1" y1="12" x2="3" y2="12" />
+                                        <line x1="21" y1="12" x2="23" y2="12" />
+                                    </svg>
+                                </div>
+                                <div class="sol-text">
+                                    <h4>Solar Energy Solutions</h4>
+                                    <p>Affordable residential and commercial solar panels built for max efficiency.</p>
+                                </div>
+                            </div>
+
+                            <div class="solution-item" data-aos="fade-up" data-aos-delay="200">
+                                <div class="sol-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                        stroke-width="2.5">
+                                        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2" />
+                                    </svg>
+                                </div>
+                                <div class="sol-text">
+                                    <h4>Wind Power Systems</h4>
+                                    <p>Community solar and wind turbine setups with smart grid integration.</p>
+                                </div>
+                            </div>
+
+                            <div class="solution-item" data-aos="fade-up" data-aos-delay="300">
+                                <div class="sol-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                        stroke-width="2.5">
+                                        <rect x="2" y="7" width="20" height="10" rx="2" ry="2" />
+                                        <line x1="22" y1="11" x2="22" y2="13" />
+                                    </svg>
+                                </div>
+                                <div class="sol-text">
+                                    <h4>Energy Storage & Efficiency</h4>
+                                    <p>Battery storage, smart energy monitoring, and automated micro-upgrades.</p>
+                                </div>
+                            </div>
+
+                            <div class="solution-item" data-aos="fade-up" data-aos-delay="400">
+                                <div class="sol-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                        stroke-width="2.5">
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                    </svg>
+                                </div>
+                                <div class="sol-text">
+                                    <h4>Consulting & Education</h4>
+                                    <p>Tailored strategy, auditing, and energy sessions for business and schools.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section section-padding" id="process">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <h2 class="section-title">Our Proven Process for Success</h2>
+                </div>
+
+                <div class="process-layout">
+                    
+                    <div class="process-center-image" data-aos="zoom-in" data-aos-duration="800">
+                        <div class="oval-frame">
+                            <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=80"
+                                alt="Engineers inspecting wind farm" class="oval-img">
+                        </div>
+                    </div>
+
+                    <div class="process-step step-1" data-aos="fade-right" data-aos-delay="100">
+                        <div class="step-badge">01</div>
+                        <div class="step-content">
+                            <h4>Start Your Solar Journey</h4>
+                            <p>We kick off with a personalized assessment to understand your energy needs and goals.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step step-2" data-aos="fade-left" data-aos-delay="200">
+                        <div class="step-badge">02</div>
+                        <div class="step-content">
+                            <h4>Site Evaluation</h4>
+                            <p>Our team conducts a detailed assessment of your property to determine the solar potential
+                                and ideal system.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step step-3" data-aos="fade-right" data-aos-delay="300">
+                        <div class="step-badge">03</div>
+                        <div class="step-content">
+                            <h4>Custom System Design</h4>
+                            <p>We develop a tailored solar solution, providing you with a comprehensive proposal.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step step-4" data-aos="fade-left" data-aos-delay="400">
+                        <div class="step-badge">04</div>
+                        <div class="step-content">
+                            <h4>Quick & Easy Installation</h4>
+                            <p>Once approved, our experienced team ensures a seamless installation process, getting you
+                                up and running quickly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="movement-section section-padding" id="movement">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <h2 class="section-title">Join the Movement</h2>
+                    <p class="section-subtitle">Climate change isn't coming. It's here. Transitioning to sustainable
+                        energy isn't just a choice; it's a necessity. We believe in:</p>
+                </div>
+
+                <div class="movement-wrapper">
+                    <div class="movement-list">
+                        <div class="movement-item" data-aos="fade-right" data-aos-delay="100">
+                            <div class="move-icon">🌱</div>
+                            <div class="move-text">
+                                <h4>100% Renewable</h4>
+                                <p>Generate 100% clean power using state of the art technology.</p>
+                            </div>
+                        </div>
+
+                        <div class="movement-item" data-aos="fade-right" data-aos-delay="200">
+                            <div class="move-icon">💡</div>
+                            <div class="move-text">
+                                <h4>Lower Energy Bills</h4>
+                                <p>Reduce monthly grid reliance and save on your overall utility expenses.</p>
+                            </div>
+                        </div>
+
+                        <div class="movement-item" data-aos="fade-right" data-aos-delay="300">
+                            <div class="move-icon">🛡️</div>
+                            <div class="move-text">
+                                <h4>Best Climate Impact</h4>
+                                <p>Cut carbon footprints effectively while optimizing energy usage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movement-image-card" data-aos="fade-left" data-aos-duration="800">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80"
+                            alt="Family in clean energy field" class="movement-img">
+                        <div class="movement-caption">
+                            <p>Join thousands of homeowners and businesses making the switch to clean, green renewable
+                                energy with Bloom Energy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner-section" id="contact">
+            <div class="container">
+                <div class="cta-card" data-aos="zoom-in" data-aos-duration="800">
+                    <div class="cta-content">
+                        <h2 class="cta-title">Let's Build a Greener World Together</h2>
+                        <p class="cta-subtitle">Green Future Today, Clean Energy With Bloom.</p>
+                        <a href="#contact" class="btn btn-pill btn-white">
+                            <span>Contact Us</span>
+                            <span class="btn-icon-green">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand" data-aos="fade-right">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 21.5 17.52 21.5 12"
+                                    stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M12 18V9" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                        <span class="logo-text">Bloom <strong>Energy</strong></span>
+                    </a>
+                    <p class="footer-desc">
+                        Our mission is to connect the world to reliable, affordable, and clean energy driving the shift
+                        to cutting-edge solar technology.
+                    </p>
+                </div>
+
+                <div class="footer-links-group" data-aos="fade-left">
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Company</a></li>
+                            <li><a href="#">Customer Success</a></li>
+                            <li><a href="#">Our Team</a></li>
+                            <li><a href="#">Technology</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="#">Solar Energy</a></li>
+                            <li><a href="#">Wind Power</a></li>
+                            <li><a href="#">Commercial Grid</a></li>
+                            <li><a href="#">Energy Storage</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Need Help?</h4>
+                        <ul>
+                            <li><a href="#">Direct Support</a></li>
+                            <li><a href="#">Knowledge Base</a></li>
+                            <li><a href="#">Community Forum</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Copyright - Bloom Energy. <a href="#">www.bloomenergy.com</a></p>
+                <div class="footer-legal">
+                    <a href="#">Terms of Service</a>
+                    <span>|</span>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const navbar = document.getElementById('navbar');
+            if (navbar) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 40) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                });
+            }
+
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            if (mobileToggle && navMenu) {
+                mobileToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('open');
+                    mobileToggle.classList.toggle('active');
+                });
+            }
+
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            if (sections.length && navLinks.length) {
+                window.addEventListener('scroll', () => {
+                    let currentSectionId = '';
+                    sections.forEach(section => {
+                        const sectionTop = section.offsetTop - 140;
+                        const sectionHeight = section.offsetHeight;
+                        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                            currentSectionId = section.getAttribute('id');
+                        }
+                    });
+
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${currentSectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        if (navMenu && navMenu.classList.contains('open')) {
+                            navMenu.classList.remove('open');
+                        }
+                    }
+                });
+            });
+
+            console.log('Bloom Energy page fully loaded.');
+        });
+
+    </script>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: false,
+                offset: 40,
+                easing: 'ease-out-cubic'
+            });
+        });
+    </script>
+</body>
+
+</html>
